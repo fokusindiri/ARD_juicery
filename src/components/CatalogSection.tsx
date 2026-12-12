@@ -262,31 +262,25 @@ export function CatalogSection() {
                 {displayedProducts.map((product) => renderProductCard(product, true))}
               </div>
 
-              <div className="flex items-center justify-between gap-2 pt-1">
-                <p className="text-[11px] text-stonegray-500">
-                  Geser kiri/kanan untuk melihat 2 produk berikutnya.
-                </p>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => handleMobileStepScroll("prev")}
-                    disabled={!canScrollPrev}
-                    aria-label="Lihat 2 produk sebelumnya"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleMobileStepScroll("next")}
-                    disabled={!canScrollNext}
-                    aria-label="Lihat 2 produk berikutnya"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
+              <div className="flex items-center justify-end gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleMobileStepScroll("prev")}
+                  disabled={!canScrollPrev}
+                  aria-label="Lihat 2 produk sebelumnya"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleMobileStepScroll("next")}
+                  disabled={!canScrollNext}
+                  aria-label="Lihat 2 produk berikutnya"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
             </div>
 
