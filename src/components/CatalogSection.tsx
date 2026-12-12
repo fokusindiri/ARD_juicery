@@ -5,8 +5,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Eye,
-  LayoutGrid,
-  Rows2,
   Search,
   ShoppingBag,
   Sparkles,
@@ -34,13 +32,10 @@ export function CatalogSection() {
     "Semua"
   );
   const [searchQuery, setSearchQuery] = useState("");
-  const [viewMode, setViewMode] = useState<"two-per-scroll" | "grid">(
-    "two-per-scroll"
-  );
   const [showAllSlots, setShowAllSlots] = useState(false);
   const [activeProduct, setActiveProduct] = useState<ProductItem | null>(null);
 
-  const trackRef = useRef<HTMLDivElement | null>(null);
+  const mobileTrackRef = useRef<HTMLDivElement | null>(null);
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
 
@@ -66,21 +61,21 @@ export function CatalogSection() {
     ? filteredProducts
     : filteredProducts.slice(0, 8);
 
-  const updateScrollButtons = () => {
-    const el = trackRef.current;
+  const updateMobileScrollButtons = () => {
+    const el = mobileTrackRef.current;
     if (!el) return;
     setCanScrollPrev(el.scrollLeft > 8);
     setCanScrollNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
   };
 
   useEffect(() => {
-    updateScrollButtons();
-    window.addEventListener("resize", updateScrollButtons, { passive: true });
-    return () => window.removeEventListener("resize", updateScrollButtons);
-  }, [displayedProducts.length, viewMode]);
+    updateMobileScrollButtons();
+    window.addEventListener("resize", updateMobileScrollButtons, { passive: true });
+    return () => window.removeEventListener("resize", updateMobileScrollButtons);
+  }, [displayedProducts.length, selectedCategory, searchQuery, showAllSlots]);
 
-  const handleStepScroll = (direction: "prev" | "next") => {
-    const el = trackRef.current;
+  const handleMobileStepScroll = (direction: "prev" | "next") => {
+    const el = mobileTrackRef.current;
     if (!el) return;
     const stepAmount = el.clientWidth;
     const targetLeft =
@@ -90,22 +85,16 @@ export function CatalogSection() {
     el.scrollTo({ left: targetLeft, behavior: "smooth" });
   };
 
-  const renderProductCard = (
-    product: ProductItem,
-    variant: "carousel-two" | "grid"
-  ) => {
+  const renderProductCard = (product: ProductItem, isMobileTrack: boolean) => {
     const displayName = getProductDisplayName(product);
     const orderable = isProductOrderable(product);
-
-    const cardWidthClass =
-      variant === "carousel-two"
-        ? "w-[calc(50%-6px)] sm:w-[calc(50%-10px)] shrink-0 snap-start"
-        : "w-full";
 
     return (
       <article
         key={product.id}
-        className={`group flex flex-col overflow-hidden rounded-3xl border border-beige-200 bg-cream-50 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg ${cardWidthClass}`}
+        className={`group flex flex-col overflow-hidden rounded-3xl border border-beige-200 bg-cream-50 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg ${
+          isMobileTrack ? "w-[calc(50%-6px)] shrink-0 snap-start" : "w-full"
+        }`}
       >
         <div className="relative aspect-[4/5] w-full overflow-hidden bg-beige-100">
           <img
@@ -224,66 +213,30 @@ export function CatalogSection() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-          <div
-            role="tablist"
-            aria-label="Filter Kategori Produk"
-            className="flex flex-wrap gap-2"
-          >
-            {CATEGORY_FILTERS.map((category) => {
-              const active = selectedCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`min-h-[42px] rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
-                    active
-                      ? "bg-cocoa-800 text-cream-50 shadow-soft"
-                      : "border border-beige-300 bg-cream-100 text-cocoa-900 hover:bg-beige-100"
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            role="group"
-            aria-label="Mode Tampilan Katalog"
-            className="inline-flex self-start rounded-full border border-beige-300 bg-cream-100 p-1 lg:self-auto"
-          >
-            <button
-              type="button"
-              onClick={() => setViewMode("two-per-scroll")}
-              aria-pressed={viewMode === "two-per-scroll"}
-              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                viewMode === "two-per-scroll"
-                  ? "bg-cocoa-800 text-cream-50"
-                  : "text-cocoa-900 hover:bg-beige-100"
-              }`}
-            >
-              <Rows2 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>2 Produk / Scroll</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              aria-pressed={viewMode === "grid"}
-              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
-                viewMode === "grid"
-                  ? "bg-cocoa-800 text-cream-50"
-                  : "text-cocoa-900 hover:bg-beige-100"
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Grid Penuh</span>
-            </button>
-          </div>
+        <div
+          role="tablist"
+          aria-label="Filter Kategori Produk"
+          className="mt-8 flex flex-wrap gap-2"
+        >
+          {CATEGORY_FILTERS.map((category) => {
+            const active = selectedCategory === category;
+            return (
+              <button
+                key={category}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelectedCategory(category)}
+                className={`min-h-[42px] rounded-full px-5 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                  active
+                    ? "bg-cocoa-800 text-cream-50 shadow-soft"
+                    : "border border-beige-300 bg-cream-100 text-cocoa-900 hover:bg-beige-100"
+                }`}
+              >
+                {category}
+              </button>
+            );
+          })}
         </div>
 
         {displayedProducts.length === 0 ? (
@@ -295,54 +248,52 @@ export function CatalogSection() {
               Coba pilih kategori lain atau hapus kata kunci pencarian.
             </p>
           </div>
-        ) : viewMode === "two-per-scroll" ? (
-          <div className="mt-8 space-y-4">
-            <div
-              ref={trackRef}
-              onScroll={updateScrollButtons}
-              role="region"
-              aria-label="Katalog produk 2 item per tampilan scroll"
-              className="flex gap-3 sm:gap-5 overflow-x-auto pb-3 scrollbar-none snap-x snap-mandatory touch-pan-x"
-              style={{ scrollbarWidth: "none" }}
-            >
-              {displayedProducts.map((product) =>
-                renderProductCard(product, "carousel-two")
-              )}
-            </div>
+        ) : (
+          <>
+            <div className="mt-8 space-y-3.5 sm:hidden">
+              <div
+                ref={mobileTrackRef}
+                onScroll={updateMobileScrollButtons}
+                role="region"
+                aria-label="Katalog produk mobile 2 item per scroll"
+                className="flex gap-3 overflow-x-auto pb-2 scrollbar-none snap-x snap-mandatory touch-pan-x"
+                style={{ scrollbarWidth: "none" }}
+              >
+                {displayedProducts.map((product) => renderProductCard(product, true))}
+              </div>
 
-            <div className="flex items-center justify-between gap-3 pt-1">
-              <p className="text-xs text-stonegray-500">
-                Geser horizontal atau gunakan tombol untuk melihat 2 produk berikutnya.
-              </p>
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <p className="text-[11px] text-stonegray-500">
+                  Geser kiri/kanan untuk melihat 2 produk berikutnya.
+                </p>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => handleStepScroll("prev")}
-                  disabled={!canScrollPrev}
-                  aria-label="Lihat 2 produk sebelumnya"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleStepScroll("next")}
-                  disabled={!canScrollNext}
-                  aria-label="Lihat 2 produk berikutnya"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => handleMobileStepScroll("prev")}
+                    disabled={!canScrollPrev}
+                    aria-label="Lihat 2 produk sebelumnya"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleMobileStepScroll("next")}
+                    disabled={!canScrollNext}
+                    aria-label="Lihat 2 produk berikutnya"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-beige-300 bg-cream-100 text-cocoa-900 transition-colors hover:bg-beige-100 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ) : (
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {displayedProducts.map((product) =>
-              renderProductCard(product, "grid")
-            )}
-          </div>
+
+            <div className="mt-8 hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6">
+              {displayedProducts.map((product) => renderProductCard(product, false))}
+            </div>
+          </>
         )}
 
         {filteredProducts.length > 8 && (
