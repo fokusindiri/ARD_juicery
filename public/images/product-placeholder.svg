@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="750" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#F2EAE0"/>
+  <circle cx="300" cy="360" r="150" fill="#E4D5BF" opacity="0.65"/>
+  <rect x="235" y="210" width="130" height="290" rx="34" fill="#FDFBF7" stroke="#C2A683" stroke-width="3"/>
+  <rect x="262" y="182" width="76" height="28" rx="6" fill="#473026"/>
+  <text x="300" y="345" text-anchor="middle" fill="#332119" font-family="Georgia, serif" font-size="18" font-weight="700">ARD</text>
+  <text x="300" y="368" text-anchor="middle" fill="#78716C" font-family="system-ui, sans-serif" font-size="10" letter-spacing="2">JUICERY</text>
+  <text x="300" y="560" text-anchor="middle" fill="#5C4033" font-family="system-ui, sans-serif" font-size="14" font-weight="600">Foto Produk Menyusul</text>
+  <text x="300" y="584" text-anchor="middle" fill="#78716C" font-family="system-ui, sans-serif" font-size="12">Rasio 4:5 (600x750 px)</text>
+</svg>

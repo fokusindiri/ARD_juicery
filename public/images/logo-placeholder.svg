@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="64" viewBox="0 0 220 64" fill="none">
+  <rect width="220" height="64" rx="12" fill="#F2EAE0"/>
+  <circle cx="32" cy="32" r="18" fill="#473026"/>
+  <path d="M32 20C36 25 38 30 32 42C26 30 28 25 32 20Z" fill="#E4D5BF"/>
+  <text x="62" y="30" fill="#332119" font-family="Georgia, serif" font-size="18" font-weight="700" letter-spacing="1.5">ARD JUICERY</text>
+  <text x="62" y="45" fill="#78716C" font-family="system-ui, sans-serif" font-size="9" letter-spacing="1.8">NATURAL BEVERAGE</text>
+</svg>
