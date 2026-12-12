@@ -19,7 +19,7 @@ export function HeroSection() {
             </div>
 
             <h1 className="font-serif text-4xl font-bold tracking-tight text-cocoa-900 sm:text-5xl lg:text-6xl leading-[1.12]">
-              Minuman Alami Tanpa Kompromi untuk Gaya Hidup Sehat Anda
+              Real Ingredients, Nothing Extra, Just Nature
             </h1>
 
             <p className="max-w-2xl text-base leading-relaxed text-stonegray-600 sm:text-lg">
