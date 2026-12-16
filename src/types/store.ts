@@ -25,10 +25,14 @@ export interface ProductItem {
 
 export interface TestimonialItem {
   id: string;
-  customerName: string;
-  quote: string;
+  customerName?: string;
+  quote?: string;
   avatar?: string;
   roleOrLabel?: string;
+  /** Foto/screenshot testimoni (disarankan rasio 1080x1350) */
+  image?: string;
+  /** Alt text untuk foto testimoni */
+  alt?: string;
 }
 
 export interface FAQItem {

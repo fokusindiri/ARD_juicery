@@ -41,32 +41,17 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Baca localStorage hanya di client setelah mount untuk mencegah hydration mismatch
+  // Pastikan keranjang selalu kosong saat web dibuka (tidak memulihkan sesi lama)
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          setItems(parsed);
-        }
-      }
+      window.localStorage.removeItem(STORAGE_KEY);
     } catch {
       // Abaikan error storage (misal mode private/restricted)
     } finally {
+      setItems([]);
       setIsHydrated(true);
     }
   }, []);
-
-  // Simpan perubahan keranjang ke localStorage setelah hydrated
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Abaikan error kuota storage
-    }
-  }, [items, isHydrated]);
 
   // Auto-dismiss feedback toast
   useEffect(() => {

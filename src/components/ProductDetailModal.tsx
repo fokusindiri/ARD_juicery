@@ -79,12 +79,14 @@ export function ProductDetailModal({ product, onClose }: ProductDetailModalProps
 
         <div className="grid grid-cols-1 md:grid-cols-12">
           {/* Product Image */}
-          <div className="bg-beige-100 md:col-span-5 aspect-[4/5] md:aspect-auto">
-            <img
-              src={product.image}
-              alt={displayName}
-              className="h-full w-full object-cover"
-            />
+          <div className="bg-[#F7F4EF] md:col-span-5 aspect-square md:aspect-auto md:min-h-[420px] p-4 sm:p-5">
+            <div className="h-full w-full overflow-hidden rounded-2xl border-[6px] border-cream-50 bg-beige-50 ring-1 ring-beige-200/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
+              <img
+                src={product.image}
+                alt={displayName}
+                className="h-full w-full object-cover"
+              />
+            </div>
           </div>
 
           {/* Product Details */}

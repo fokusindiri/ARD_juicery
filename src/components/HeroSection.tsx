@@ -91,11 +91,15 @@ export function HeroSection() {
           {/* Visual Showcase Column */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              <div className="overflow-hidden rounded-3xl border border-beige-200 bg-beige-100 shadow-soft-lg aspect-[4/5]">
+              <div className="overflow-hidden rounded-3xl border border-beige-200 bg-cream-50 shadow-soft-lg">
                 <img
-                  src="/images/hero-placeholder.svg"
-                  alt="Tampilan placeholder produk utama ARD Juicery"
-                  className="h-full w-full object-cover"
+                  src="/images/poster-utama.jpg"
+                  alt="Poster utama ARD Juicery - Real Ingredients, Nothing Extra, Just Nature"
+                  width={896}
+                  height={1120}
+                  className="block h-auto w-full"
+                  loading="eager"
+                  decoding="async"
                 />
               </div>
 

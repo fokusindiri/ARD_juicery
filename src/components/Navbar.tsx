@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { businessConfig } from "@/config/business";
@@ -42,17 +43,15 @@ export function Navbar() {
           className="group flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa-800 rounded-lg"
           aria-label={`${businessConfig.brandName} Beranda`}
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-cocoa-800 text-cream-50 font-serif text-lg font-bold tracking-wider transition-transform duration-300 group-hover:scale-105">
-            ARD
-          </span>
-          <div className="flex flex-col">
-            <span className="font-serif text-xl font-bold tracking-tight text-cocoa-900 leading-none">
-              {businessConfig.brandName}
-            </span>
-            <span className="mt-1 text-[11px] font-medium tracking-widest uppercase text-stonegray-500">
-              Est. {businessConfig.establishedYear}
-            </span>
-          </div>
+          <Image
+            src="/images/Logo-ARD-Juicery.PNG"
+            alt={businessConfig.brandName}
+            width={180}
+            height={64}
+            priority
+            className="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02] sm:h-12"
+          />
+          <span className="sr-only">{businessConfig.brandName}</span>
         </Link>
 
         {/* Desktop Nav */}
