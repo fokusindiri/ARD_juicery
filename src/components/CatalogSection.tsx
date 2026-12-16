@@ -34,10 +34,10 @@ export function CatalogSection() {
     return (
       <article
         key={product.id}
-        className="group flex flex-col overflow-hidden rounded-3xl border border-beige-200 bg-cream-50 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg"
+        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-beige-200 bg-cream-50 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg sm:rounded-3xl"
       >
-        <div className="relative aspect-square w-full overflow-hidden bg-[#F7F4EF] p-3 sm:p-4">
-          <div className="relative h-full w-full overflow-hidden rounded-2xl border-[6px] border-cream-50 bg-beige-50 ring-1 ring-beige-200/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)]">
+        <div className="relative aspect-square w-full overflow-hidden bg-[#F7F4EF] p-1.5 sm:p-4">
+          <div className="relative h-full w-full overflow-hidden rounded-xl border-[3px] border-cream-50 bg-beige-50 ring-1 ring-beige-200/80 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.6)] sm:rounded-2xl sm:border-[6px]">
             <img
               src={product.image}
               alt={displayName}
@@ -45,48 +45,49 @@ export function CatalogSection() {
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
-          <div className="absolute left-6 top-6 z-10 flex flex-wrap gap-1.5 sm:left-7 sm:top-7">
+          <div className="absolute left-2.5 top-2.5 z-10 flex flex-wrap gap-1 sm:left-7 sm:top-7">
             {product.featured && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-cocoa-800 px-2.5 py-1 text-[10px] font-semibold text-cream-50 shadow-soft sm:text-[11px]">
-                <Sparkles className="h-3 w-3" aria-hidden="true" />
-                <span>Unggulan</span>
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-cocoa-800 px-1.5 py-0.5 text-[8px] font-semibold text-cream-50 shadow-soft sm:gap-1 sm:px-2.5 sm:py-1 sm:text-[11px]">
+                <Sparkles className="h-2.5 w-2.5 sm:h-3 sm:w-3" aria-hidden="true" />
+                <span className="hidden sm:inline">Unggulan</span>
+                <span className="sm:hidden">Top</span>
               </span>
             )}
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col justify-between space-y-4 p-4 sm:p-5">
-          <div className="space-y-1.5">
-            <p className="text-[10px] font-semibold uppercase tracking-wider text-cocoa-700 sm:text-[11px]">
+        <div className="flex flex-1 flex-col justify-between space-y-2 p-2 sm:space-y-4 sm:p-5">
+          <div className="space-y-1 sm:space-y-1.5">
+            <p className="text-[8px] font-semibold uppercase tracking-[0.12em] text-cocoa-700 sm:text-[11px] sm:tracking-wider">
               {product.category}
             </p>
-            <h3 className="font-serif text-lg font-bold leading-snug text-cocoa-900 sm:text-xl">
+            <h3 className="font-serif text-[11px] font-bold leading-snug text-cocoa-900 sm:text-xl">
               {displayName}
             </h3>
-            <p className="line-clamp-2 text-xs leading-relaxed text-stonegray-600 sm:text-sm">
+            <p className="line-clamp-2 hidden text-xs leading-relaxed text-stonegray-600 sm:block sm:text-sm">
               {product.description
                 ? product.description
                 : "Minuman sehat berbahan alami, tanpa tambahan air, gula, dan pengawet."}
             </p>
           </div>
 
-          <div className="space-y-3 border-t border-beige-200/80 pt-3">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-sm font-bold text-cocoa-900 sm:text-base">
+          <div className="space-y-2 border-t border-beige-200/80 pt-2 sm:space-y-3 sm:pt-3">
+            <div className="flex flex-col items-start gap-0.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <span className="text-[10px] font-bold text-cocoa-900 sm:text-base">
                 {formatRupiah(product.price)}
               </span>
-              <span className="text-[11px] font-medium text-stonegray-500">
+              <span className="text-[9px] font-medium text-stonegray-500 sm:text-[11px]">
                 {product.inStock ? "Ready Stock" : "Habis"}
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-2">
               <button
                 type="button"
                 onClick={() => setActiveProduct(product)}
-                className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-full border border-beige-300 bg-cream-100 px-3 py-2 text-xs font-semibold text-cocoa-900 transition-colors hover:bg-beige-100 sm:text-sm"
+                className="inline-flex min-h-[30px] w-full items-center justify-center gap-1 rounded-full border border-beige-300 bg-cream-100 px-1.5 py-1.5 text-[9px] font-semibold text-cocoa-900 transition-colors hover:bg-beige-100 sm:min-h-[42px] sm:flex-1 sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
               >
-                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <Eye className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 <span>Detail</span>
               </button>
 
@@ -95,13 +96,13 @@ export function CatalogSection() {
                   type="button"
                   onClick={() => addToCart(product, 1, product.variants[0])}
                   aria-label={`Tambah ${displayName} ke keranjang`}
-                  className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-full bg-cocoa-800 px-4 py-2 text-xs font-semibold text-cream-50 transition-colors hover:bg-cocoa-900 sm:text-sm"
+                  className="inline-flex min-h-[30px] w-full items-center justify-center gap-1 rounded-full bg-cocoa-800 px-1.5 py-1.5 text-[9px] font-semibold text-cream-50 transition-colors hover:bg-cocoa-900 sm:min-h-[42px] sm:w-auto sm:gap-1.5 sm:px-4 sm:py-2 sm:text-sm"
                 >
-                  <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
+                  <ShoppingBag className="h-3 w-3 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                   <span>Tambah</span>
                 </button>
               ) : (
-                <span className="inline-flex min-h-[42px] items-center justify-center rounded-full bg-beige-100 px-3 py-2 text-[11px] font-medium text-stonegray-600">
+                <span className="inline-flex min-h-[30px] w-full items-center justify-center rounded-full bg-beige-100 px-1.5 py-1.5 text-[8px] font-medium text-stonegray-600 sm:min-h-[42px] sm:w-auto sm:px-3 sm:py-2 sm:text-[11px]">
                   Data Menyusul
                 </span>
               )}
@@ -128,7 +129,7 @@ export function CatalogSection() {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {featuredProducts.map((product) => renderProductCard(product))}
         </div>
 
@@ -163,7 +164,7 @@ export function CatalogSection() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
+            <div className="grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {moreProducts.map((product) => renderProductCard(product))}
             </div>
           </div>
